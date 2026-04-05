@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Зарядні станції — Реєстр</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__content">
+      <h1>Зарядні станції — реєстр EV зарядки</h1>
+      <p class="hero__sub">Форма збору даних, карта та фільтри для швидкої навігації.</p>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <h2>Додати зарядну станцію</h2>
+      <form id="station-form" class="form">
+        <label>
+          Локація
+          <select name="location" id="location" required>
+            <option value="">Оберіть місто</option>
+            <option value="Kyiv" data-lat="50.4501" data-lng="30.5234">Київ</option>
+            <option value="Lviv" data-lat="49.8397" data-lng="24.0297">Львів</option>
+            <option value="Kharkiv" data-lat="49.9935" data-lng="36.2304">Харків</option>
+            <option value="Dnipro" data-lat="48.4647" data-lng="35.0462">Дніпро</option>
+            <option value="Odesa" data-lat="46.4825" data-lng="30.7233">Одеса</option>
+          </select>
+        </label>
+
+        <label>
+          Адреса
+          <input type="text" name="address" id="address" placeholder="вул. Прикладна, 10" required />
+        </label>
+
+        <label>
+          Тип зарядки
+          <select name="type" id="type" required>
+            <option value="">Оберіть тип</option>
+            <option value="AC">AC</option>
+            <option value="DC">DC</option>
+            <option value="Fast">Fast DC</option>
+          </select>
+        </label>
+
+        <label>
+          Потужність (кВт)
+          <input type="number" name="power" id="power" min="1" step="1" required />
+        </label>
+
+        <input type="hidden" name="lat" id="lat" />
+        <input type="hidden" name="lng" id="lng" />
+
+        <button type="submit">Зберегти</button>
+        <p id="form-message" class="form__message" aria-live="polite"></p>
+      </form>
+
+      <h2>Фільтр</h2>
+      <div class="filters">
+        <label>
+          Тип
+          <select id="filter-type">
+            <option value="all">Усі</option>
+            <option value="AC">AC</option>
+            <option value="DC">DC</option>
+            <option value="Fast">Fast DC</option>
+          </select>
+        </label>
+        <label>
+          Мін. потужність
+          <input type="number" id="filter-power" min="0" step="1" placeholder="0" />
+        </label>
+        <label>
+          Пошук локації
+          <input type="text" id="filter-location" placeholder="Kyiv, Lviv..." />
+        </label>
+      </div>
+
+      <h2>Список станцій</h2>
+      <div id="stations-list" class="stations"></div>
+    </section>
+
+    <aside class="map">
+      <h2>Карта станцій</h2>
+      <div id="map"></div>
+      <p class="map__hint">Карта оновлюється після додавання або фільтрації станцій.</p>
+    </aside>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
